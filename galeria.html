@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - BarberStyle Lima</title>
+    <link rel="stylesheet" href="../barberia pagina web/style.css">
+    <style>
+        /* ESTILOS VINTAGE PARA LA GALERÍA */
+        body {
+            background-color: #fdfaf3; /* Fondo crema vintage */
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        .galeria-item {
+            position: relative;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #ddd;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.03) rotate(1deg);
+            z-index: 10;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(20%); /* Efecto vintage suave */
+            transition: 0.3s;
+        }
+
+        .galeria-item:hover img {
+            filter: sepia(0%);
+        }
+
+        .galeria-item .caption {
+            margin-top: 15px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .section-header {
+            background-color: #f4ece0; /* Tono papel antiguo */
+            border-bottom: 2px solid #b19a6f;
+        }
+
+        .section-header h1 {
+            color: #5d3a1a; /* Café cuero */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                BarberStyle
+                <div class="logo-subtext">Lima</div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="reservas.html">Reservas</a></li>
+                    <li><a href="galeria.html" class="active">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-header">
+        <div class="container">
+            <h1>Nuestro Arte</h1>
+            <p>Cortes clásicos y acabados modernos realizados por manos expertas.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="galeria-grid">
+            
+           <div class="galeria-grid">
+    
+    <div class="galeria-item">
+        <img src="../barberia pagina web/7191651587118f935831a46b8f0da3cc.jpg" alt="Corte Clásico">
+        <div class="caption">Corte Clásico & Acabado a Navaja</div>
+    </div>
+
+    <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=600" alt="Cuidado de Barba">
+        <div class="caption">Perfilado de Barba con Toalla Caliente</div>
+    </div>
+
+    <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=600" alt="Corte Moderno">
+        <div class="caption">Skin Fade con Estilo Urbano</div>
+    </div>
+
+    <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600" alt="Interior Barbería">
+        <div class="caption">Nuestras Instalaciones en Miraflores</div>
+    </div>
+
+    <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&q=80&w=600" alt="Detalle de Barba">
+        <div class="caption">Diseño de Barba Profesional</div>
+    </div>
+
+    <div class="galeria-item">
+        <img src="../barberia pagina web/herramientas-para-barberos.png" alt="Herramientas">
+        <div class="caption">Herramientas de Alta Precisión</div>
+    </div>
+
+</div>
+        </div>
+    </main>
+
+<footer style="background-color: #050505; color: #ffffff; padding: 60px 8% 20px; border-top: 3px solid #d4af37; font-family: 'Poppins', sans-serif;">
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+
+     
+
+    <div>
+
+      <div style="color: #d4af37; font-family: 'Oswald', sans-serif; font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px;">
+
+        BARBERSTYLE
+
+      </div>
+
+      <p style="font-size: 0.9rem; color: #aaa; line-height: 1.8; margin-bottom: 25px;">
+
+        Tu estilo, nuestra pasión. La barbería líder en Lima. Calidad premium en cada corte y atención personalizada.
+
+      </p>
+
+      <div style="display: flex; gap: 20px;">
+
+        <a href="https://www.instagram.com/" target="_blank" style="color: white; font-size: 1.6rem; transition: 0.3s;" xx="this.style.color='#d4af37'" xx="this.style.color='white'">
+
+          <i class="fab fa-instagram"></i>
+
+        </a>
+
+        <a href="https://www.facebook.com/" target="_blank" style="color: white; font-size: 1.6rem; transition: 0.3s;" xx="this.style.color='#d4af37'" xx="this.style.color='white'">
+
+          <i class="fab fa-facebook-f"></i>
+
+        </a>
+
+      </div>
+
+    </div>
+
+     
+
+    <div>
+
+      <h4 style="color: #d4af37; font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1.1rem; margin-bottom: 20px; letter-spacing: 2px;">Servicios</h4>
+
+      <ul style="list-style: none; padding: 0; font-size: 0.9rem; color: #aaa; line-height: 2.2;">
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Cortes de Tendencia</li>
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Perfilado de Barba</li>
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Tratamientos Faciales</li>
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Tinturación y Camuflaje</li>
+
+      </ul>
+
+    </div>
+
+     
+
+    <div>
+
+      <h4 style="color: #d4af37; font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1.1rem; margin-bottom: 20px; letter-spacing: 2px;">Contacto</h4>
+
+       
+
+      <a href="https://wa.me/51934245529" target="_blank" style="text-decoration: none; display: block; margin-bottom: 15px;">
+
+        <p style="font-size: 1.1rem; color: #ffffff; font-weight: 600;">
+
+          <i class="fab fa-whatsapp" style="margin-right: 10px; font-size: 1.3rem;"></i> 934 245 529
+
+        </p>
+
+      </a>
+
+       
+
+      <p style="font-size: 0.9rem; color: #aaa; margin-bottom: 10px;">
+
+        <i class="fas fa-map-marker-alt" style="color: #d4af37; margin-right: 10px;"></i> Miraflores, Lima - Perú
+
+      </p>
+
+       
+
+      <div style="background: #111; padding: 15px; border-radius: 5px; border-left: 3px solid #d4af37; margin-top: 20px;">
+
+        <p style="color: #fff; font-weight: bold; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase;">Atención:</p>
+
+        <p style="font-size: 0.8rem; color: #aaa; margin: 0;">Lunes a Sábado: 10am - 9pm</p>
+
+        <p style="font-size: 0.8rem; color: #aaa; margin: 0;">Domingos: 11am - 6pm</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+   
+
+  <div style="text-align: center; padding-top: 25px; border-top: 1px solid #222;">
+
+    <p style="font-size: 0.7rem; color: #666; text-transform: uppercase; letter-spacing: 2px;">
+
+      &copy; 2026 BarberStyle Lima. All Rights Reserved.
+
+    </p>
+
+  </div>
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - BarberStyle Lima</title>
+    <link rel="stylesheet" href="../barberia pagina web/style.css">
+    <style>
+        /* Estilos específicos para la página de reservas */
+        body{
+            background-color: #fdfaf3;
+        }
+        .booking-content {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .step-block { margin-bottom: 40px; text-align: center; }
+        .step-block h3 { text-transform: uppercase; color: #888; font-size: 0.9rem; margin-bottom: 20px; letter-spacing: 1px; }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--gris-linea);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--gris-oscuro);
+            outline: none;
+        }
+
+        .barbero-selection { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .barbero-option { text-align: center; cursor: pointer; opacity: 0.5; transition: 0.3s; width: 120px; }
+        .barbero-option:hover, .barbero-option.selected { opacity: 1; }
+        .barbero-option img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid transparent; transition: 0.3s; }
+        .barbero-option.selected img { border-color: var(--primario); transform: scale(1.1); }
+        .barbero-option p { font-size: 0.85rem; margin: 10px 0 0; font-weight: bold; }
+
+        /* Calendario Mockup */
+        .calendar-mock {
+            border: 1px solid var(--gris-linea);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .calendar-mock .header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; color: var(--primario); }
+        .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        .day { padding: 10px; border-radius: 5px; cursor: pointer; font-size: 0.9rem; }
+        .day:hover:not(.empty):not(.selected) { background-color: #252b03; }
+        .day.selected { background-color: var(--primario); color: white; }
+        .day.empty { cursor: default; }
+        .day-name { font-weight: bold; color: #bbb; padding-bottom: 10px; }
+
+        .time-slots { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 25px; }
+        .time-slot {
+            padding: 10px 18px;
+            background-color: white;
+            border: 1px solid var(--gris-linea);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .time-slot:hover, .time-slot.selected { background-color: var(--primario); color: white; border-color: var(--primario); }
+
+        .btn-confirm {
+            background-color: var(--exito);
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn-confirm:hover { background-color: #27ae60; transform: translateY(-2px); }
+
+        @media (max-width: 480px) {
+            .booking-content { padding: 20px; }
+            .barbero-option { width: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                BarberStyle
+                <div class="logo-subtext">Lima</div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="reservas.html" class="active">Reservas</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-header">
+        <div class="container">
+
+            <h1>Reserva tu Cita</h1>
+            <p>Elige el momento perfecto para renovar tu estilo</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="booking-content">
+            
+            <div class="step-block">
+                <h3>1. Selecciona el Servicio</h3>
+                <select id="servicio">
+                    <option value="" disabled selected>Haz clic para elegir...</option>
+                    <option value="50">Corte de Cabello - S/ 50</option>
+                    <option value="40">Cuidado de Barba - S/ 40</option>
+                    <option value="80">Combo Premium - S/ 80</option>
+                </select>
+            </div>
+
+            <div class="step-block">
+                <h3>2. Elige a tu Barbero</h3>
+                <div class="barbero-selection">
+                    <div class="barbero-option selected" data-nombre="Fernando">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Fernando">
+                        <p>Fernando Pérez</p>
+                    </div>
+                    <div class="barbero-option" data-nombre="David">
+                        <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="David">
+                        <p>David Rodríguez</p>
+                    </div>
+                    <div class="barbero-option" data-nombre="Jacob">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Jacob">
+                        <p>Jacob Campos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-block">
+                <h3>3. Fecha y Hora</h3>
+                <div class="calendar-mock">
+                    <div class="header">
+                        <span>&lt;</span>
+                        <span>Abril 2024</span>
+                        <span>&gt;</span>
+                    </div>
+                    <div class="days-grid">
+                        <div class="day-name">D</div><div class="day-name">L</div><div class="day-name">M</div><div class="day-name">M</div><div class="day-name">J</div><div class="day-name">V</div><div class="day-name">S</div>
+                        <div class="day empty"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div>
+                        <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
+                        <div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div>
+                        <div class="day selected">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
+                    </div>
+                </div>
+
+                <div class="time-slots">
+                    <div class="time-slot">10:00</div>
+                    <div class="time-slot">11:00</div>
+                    <div class="time-slot selected">14:00</div>
+                    <div class="time-slot">16:00</div>
+                    <div class="time-slot">18:00</div>
+                </div>
+            </div>
+
+            <button class="btn-confirm" onclick="enviarWhatsApp()">
+                CONFIRMAR POR WHATSAPP
+            </button>
+            
+        </div>
+    </main>
+
+    <script>
+        // Selección de Barbero
+        document.querySelectorAll('.barbero-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('.barbero-option').forEach(b => b.classList.remove('selected'));
+                opt.classList.add('selected');
+            });
+        });
+
+        // Selección de Día
+        document.querySelectorAll('.day:not(.empty)').forEach(d => {
+            d.addEventListener('click', () => {
+                document.querySelectorAll('.day').forEach(day => day.classList.remove('selected'));
+                d.classList.add('selected');
+            });
+        });
+
+        // Selección de Hora
+        document.querySelectorAll('.time-slot').forEach(t => {
+            t.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+                t.classList.add('selected');
+            });
+        });
+
+        // Simulación de envío
+        function enviarWhatsApp() {
+            const servicio = document.getElementById('servicio').options[document.getElementById('servicio').selectedIndex].text;
+            const barbero = document.querySelector('.barbero-option.selected p').innerText;
+            const fecha = document.querySelector('.day.selected').innerText;
+            const hora = document.querySelector('.time-slot.selected').innerText;
+
+            const mensaje = `Hola BarberStyle! Quisiera reservar: %0A- Servicio: ${servicio}%0A- Barbero: ${barbero}%0A- Fecha: ${fecha} de Abril%0A- Hora: ${hora}`;
+            
+            // Reemplaza con tu número real
+            window.open(`https://wa.me/51999999999?text=${mensaje}`, '_blank');
+        }
+    </script>
+</body>
+<footer style="background-color: #050505; color: #ffffff; padding: 60px 8% 20px; border-top: 3px solid #d4af37; font-family: 'Poppins', sans-serif;">
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+
+     
+
+    <div>
+
+      <div style="color: #d4af37; font-family: 'Oswald', sans-serif; font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px;">
+
+        BARBERSTYLE
+
+      </div>
+
+      <p style="font-size: 0.9rem; color: #aaa; line-height: 1.8; margin-bottom: 25px;">
+
+        Tu estilo, nuestra pasión. La barbería líder en Lima. Calidad premium en cada corte y atención personalizada.
+
+      </p>
+
+      <div style="display: flex; gap: 20px;">
+
+        <a href="https://www.instagram.com/" target="_blank" style="color: white; font-size: 1.6rem; transition: 0.3s;" xx="this.style.color='#d4af37'" xx="this.style.color='white'">
+
+          <i class="fab fa-instagram"></i>
+
+        </a>
+
+        <a href="https://www.facebook.com/" target="_blank" style="color: white; font-size: 1.6rem; transition: 0.3s;" xx="this.style.color='#d4af37'" xx="this.style.color='white'">
+
+          <i class="fab fa-facebook-f"></i>
+
+        </a>
+
+      </div>
+
+    </div>
+
+     
+
+    <div>
+
+      <h4 style="color: #d4af37; font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1.1rem; margin-bottom: 20px; letter-spacing: 2px;">Servicios</h4>
+
+      <ul style="list-style: none; padding: 0; font-size: 0.9rem; color: #aaa; line-height: 2.2;">
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Cortes de Tendencia</li>
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Perfilado de Barba</li>
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Tratamientos Faciales</li>
+
+        <li><i class="fas fa-check" style="color: #d4af37; font-size: 0.7rem; margin-right: 10px;"></i> Tinturación y Camuflaje</li>
+
+      </ul>
+
+    </div>
+
+     
+
+    <div>
+
+      <h4 style="color: #d4af37; font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1.1rem; margin-bottom: 20px; letter-spacing: 2px;">Contacto</h4>
+
+       
+
+      <a href="https://wa.me/51934245529" target="_blank" style="text-decoration: none; display: block; margin-bottom: 15px;">
+
+        <p style="font-size: 1.1rem; color: #ffffff; font-weight: 600;">
+
+          <i class="fab fa-whatsapp" style="margin-right: 10px; font-size: 1.3rem;"></i> 934 245 529
+
+        </p>
+
+      </a>
+
+       
+
+      <p style="font-size: 0.9rem; color: #aaa; margin-bottom: 10px;">
+
+        <i class="fas fa-map-marker-alt" style="color: #d4af37; margin-right: 10px;"></i> Miraflores, Lima - Perú
+
+      </p>
+
+       
+
+      <div style="background: #111; padding: 15px; border-radius: 5px; border-left: 3px solid #d4af37; margin-top: 20px;">
+
+        <p style="color: #fff; font-weight: bold; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase;">Atención:</p>
+
+        <p style="font-size: 0.8rem; color: #aaa; margin: 0;">Lunes a Sábado: 10am - 9pm</p>
+
+        <p style="font-size: 0.8rem; color: #aaa; margin: 0;">Domingos: 11am - 6pm</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+   
+
+  <div style="text-align: center; padding-top: 25px; border-top: 1px solid #222;">
+
+    <p style="font-size: 0.7rem; color: #666; text-transform: uppercase; letter-spacing: 2px;">
+
+      &copy; 2026 BarberStyle Lima. All Rights Reserved.
+
+    </p>
+
+  </div>
+
+</footer>
+
+
+</html>
